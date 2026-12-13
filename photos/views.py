@@ -10,7 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from .forms import GallerySearchForm, PhotoUploadForm
+from .forms import GallerySearchForm, PhotoEditForm, PhotoUploadForm
 from .models import Photo
 
 
@@ -67,6 +67,27 @@ def photo_detail(request, pk):
     """Страница фотографии: крупный просмотр, описание, размер, действия."""
     photo = get_object_or_404(Photo, pk=pk, owner=request.user)
     return render(request, "photos/photo_detail.html", {"photo": photo})
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def photo_edit(request, pk):
+    """GET - форма с текущими значениями, POST - сохранение названия и описания.
+
+    Изменять можно только свою фотографию: для чужой get_object_or_404 дает 404.
+    """
+    photo = get_object_or_404(Photo, pk=pk, owner=request.user)
+    if request.method == "POST":
+        form = PhotoEditForm(request.POST)
+        if form.is_valid():
+            photo.title = form.cleaned_data["title"]
+            photo.description = form.cleaned_data["description"]
+            photo.save(update_fields=["title", "description"])
+            messages.success(request, "Изменения сохранены.")
+            return redirect("photo_detail", pk=photo.pk)
+    else:
+        form = PhotoEditForm(initial={"title": photo.title, "description": photo.description})
+    return render(request, "photos/photo_edit.html", {"photo": photo, "form": form})
 
 
 @login_required

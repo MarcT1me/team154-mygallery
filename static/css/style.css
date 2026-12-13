@@ -540,3 +540,16 @@ select {
   font-size: 0.95rem;
   line-height: 1.4;
 }
+
+/* Редактирование фотографии (доработка Шестакова Т.) */
+.edit-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.edit-form h1 {
+  margin: 0;
+}

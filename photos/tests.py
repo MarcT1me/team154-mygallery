@@ -15,6 +15,7 @@
 10. Страница фотографии и удаление с подтверждением (только владельцем).
 11. Статистика галереи и размер файла.
 12. Проверка работоспособности /health/.
+13. Редактирование названия и описания фотографии (только владельцем).
 """
 from io import BytesIO
 
@@ -259,3 +260,63 @@ class Team154FeatureTests(TestCase):
         with self.settings(ENV_LABEL="Тестовый сервер"):
             response = self.client.get(reverse("gallery"))
         self.assertContains(response, "Тестовый сервер")
+
+
+class PhotoEditTests(TestCase):
+    """Редактирование названия и описания фотографии (доработка Шестакова Т.)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = User.objects.create_user(username="owner", password="pass12345")
+        cls.other_user = User.objects.create_user(username="other", password="pass12345")
+
+    def setUp(self):
+        self.photo = Photo.objects.create(
+            title="Старое название",
+            description="Старое описание",
+            image=create_uploaded_image("edit.png", "PNG"),
+            owner=self.user,
+        )
+        self.url = reverse("photo_edit", args=[self.photo.pk])
+
+    def test_anonymous_user_is_redirected_to_login(self):
+        response = self.client.get(self.url)
+        self.assertRedirects(response, reverse("login") + "?next=" + self.url)
+
+    def test_edit_form_shows_current_values(self):
+        self.client.login(username="owner", password="pass12345")
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Старое название")
+        self.assertContains(response, "Старое описание")
+
+    def test_owner_can_change_title_and_description(self):
+        self.client.login(username="owner", password="pass12345")
+        image_name = self.photo.image.name
+        response = self.client.post(self.url, {"title": "  Новое название ", "description": "Новое описание"})
+        self.assertRedirects(response, reverse("photo_detail", args=[self.photo.pk]))
+        self.photo.refresh_from_db()
+        self.assertEqual(self.photo.title, "Новое название")
+        self.assertEqual(self.photo.description, "Новое описание")
+        # Файл изображения при редактировании не меняется.
+        self.assertEqual(self.photo.image.name, image_name)
+
+    def test_empty_title_is_rejected(self):
+        self.client.login(username="owner", password="pass12345")
+        response = self.client.post(self.url, {"title": "   ", "description": ""})
+        self.assertEqual(response.status_code, 200)
+        self.photo.refresh_from_db()
+        self.assertEqual(self.photo.title, "Старое название")
+
+    def test_other_user_cannot_edit_photo(self):
+        self.client.login(username="other", password="pass12345")
+        self.assertEqual(self.client.get(self.url).status_code, 404)
+        response = self.client.post(self.url, {"title": "Взлом", "description": ""})
+        self.assertEqual(response.status_code, 404)
+        self.photo.refresh_from_db()
+        self.assertEqual(self.photo.title, "Старое название")
+
+    def test_detail_page_has_edit_link(self):
+        self.client.login(username="owner", password="pass12345")
+        response = self.client.get(reverse("photo_detail", args=[self.photo.pk]))
+        self.assertContains(response, self.url)

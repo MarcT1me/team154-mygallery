@@ -1,0 +1,41 @@
+# Личный стенд Шестакова Т. (лабораторная 5): web + своя база, отдельно от прода команды.
+# Снаружи: https://team154.devops-stud.ru/mygallery8072/ (nginx -> 127.0.0.1:18073).
+name: shestakov-mygallery
+
+services:
+  web:
+    image: shestakov-mygallery:${APP_VERSION:-dev}
+    container_name: shestakov-mygallery-web
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      DJANGO_SCRIPT_NAME: /mygallery8072
+    ports:
+      - "127.0.0.1:18073:8000"
+    volumes:
+      - photo_media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: shestakov-mygallery-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  photo_media:
