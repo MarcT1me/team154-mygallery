@@ -1,0 +1,22 @@
+.git
+.gitignore
+.env
+.env.example
+venv
+.venv
+__pycache__
+*.py[cod]
+db.sqlite3
+media
+staticfiles
+.idea
+.vscode
+*.iml
+.DS_Store
+Thumbs.db
+Описание задачи.txt
+db_test.sqlite3
+.cache
+.gitlab-ci.yml
+deploy
+ruff.toml

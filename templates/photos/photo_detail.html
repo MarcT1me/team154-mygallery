@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ photo.title }} — MyGallery{% endblock %}
+
+{% block content %}
+<a href="{% url 'gallery' %}" class="back-link">← Ко всем фотографиям</a>
+
+<article class="photo-detail panel">
+  <figure class="photo-figure">
+    <img src="{% url 'photo_image' photo.pk %}" alt="{{ photo.title }}" class="photo-large">
+  </figure>
+  <div class="photo-info">
+    <h1>{{ photo.title }}</h1>
+    {% if photo.description %}
+      <p class="photo-description">{{ photo.description|linebreaksbr }}</p>
+    {% endif %}
+    <dl class="meta">
+      <dt>Загружено</dt>
+      <dd>{{ photo.created_at|date:"d.m.Y H:i" }}</dd>
+      <dt>Размер файла</dt>
+      <dd>{{ photo.file_size|filesizeformat }}</dd>
+      {% if photo.image.width %}
+        <dt>Разрешение</dt>
+        <dd>{{ photo.image.width }} × {{ photo.image.height }} пикс.</dd>
+      {% endif %}
+    </dl>
+    <div class="actions">
+      <a href="{% url 'photo_image' photo.pk %}" class="btn btn-secondary" target="_blank" rel="noopener">Открыть оригинал</a>
+      <a href="{% url 'photo_delete' photo.pk %}" class="btn btn-danger">Удалить…</a>
+    </div>
+  </div>
+</article>
+{% endblock %}

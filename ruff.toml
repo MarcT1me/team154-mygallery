@@ -1,0 +1,9 @@
+line-length = 120
+target-version = "py312"
+extend-exclude = ["photos/migrations"]
+
+[lint]
+select = ["E", "F", "W", "I"]
+
+[lint.per-file-ignores]
+"config/settings*.py" = ["F403", "F405"]

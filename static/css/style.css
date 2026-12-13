@@ -1,0 +1,542 @@
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #243143;
+  --muted: #6a7688;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border: #dbe1ea;
+  --error: #b91c1c;
+  --error-hover: #991b1b;
+  --success: #15803d;
+  --focus: #93c5fd;
+  --warn-bg: #fef3c7;
+  --warn-text: #78350f;
+  --warn-border: #fcd34d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Поля и кнопки наследуют шрифт страницы (по умолчанию браузер берет системный). */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  width: min(100% - 32px, 1100px);
+  margin: 0 auto;
+}
+
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-name {
+  color: var(--muted);
+}
+
+.logout-form {
+  display: inline;
+}
+
+.content {
+  padding: 24px 0 48px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 8px 0 4px;
+}
+
+.messages {
+  margin-bottom: 16px;
+}
+
+.message {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: #eef2ff;
+  color: var(--success);
+}
+
+.message-error {
+  background: #fef2f2;
+  color: var(--error);
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.form-field {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  min-height: 44px;
+}
+
+ul {
+  color: var(--error);
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.form-error {
+  color: var(--error);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg);
+}
+
+.login-card {
+  max-width: 420px;
+  margin: 40px auto;
+}
+
+.login-form {
+  margin-top: 16px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.photo-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.photo-thumb-link {
+  display: block;
+}
+
+.photo-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-title,
+.photo-date {
+  padding: 0 12px;
+}
+
+.photo-title {
+  margin: 10px 0 4px;
+}
+
+.photo-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  color: var(--muted);
+  background: #f8fafc;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 12px 0;
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Доработки команды 154: поиск, страница фото, удаление ---- */
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  background: var(--card);
+  padding: 8px 12px;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+textarea {
+  resize: vertical;
+  font: inherit;
+}
+
+select {
+  font: inherit;
+  min-height: 44px;
+}
+
+.btn-danger {
+  background: var(--error);
+}
+
+.btn-danger:hover {
+  background: var(--error-hover);
+}
+
+.page-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+}
+
+.page-head .page-title {
+  margin: 0;
+}
+
+.stats {
+  margin: 0;
+  color: var(--muted);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.gallery-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+}
+
+.gallery-head h2 {
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar .form-field {
+  margin: 0;
+}
+
+.toolbar label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.toolbar-search input {
+  width: 240px;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.results-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.photo-card {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.photo-card:hover {
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.1);
+  transform: translateY(-2px);
+}
+
+.photo-body {
+  padding-bottom: 12px;
+}
+
+.photo-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.photo-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.empty-state p {
+  margin: 0 0 12px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 10px 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.photo-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.photo-figure {
+  margin: 0;
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.photo-large {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+}
+
+.photo-info h1 {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.photo-description {
+  margin: 0 0 16px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0 0 20px;
+}
+
+.meta dt {
+  color: var(--muted);
+}
+
+.meta dd {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.confirm {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  max-width: 760px;
+  margin: 24px auto;
+}
+
+.confirm h1 {
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+
+.confirm-thumb {
+  width: 200px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  flex: none;
+}
+
+.warning {
+  color: var(--error);
+  margin: 0 0 16px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+@media (max-width: 760px) {
+  .photo-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar,
+  .toolbar .form-field,
+  .toolbar-search input {
+    width: 100%;
+  }
+
+  .confirm {
+    flex-direction: column;
+  }
+
+  .confirm-thumb {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-card {
+    transition: none;
+  }
+
+  .photo-card:hover {
+    transform: none;
+  }
+}
+
+/* плашка тестового сервера (видна только там, где задан MYGALLERY_ENV_LABEL) */
+.env-banner {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-bottom: 1px solid var(--warn-border);
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}

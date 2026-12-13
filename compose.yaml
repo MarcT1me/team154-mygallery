@@ -1,0 +1,44 @@
+# MyGallery: Django-приложение + PostgreSQL - локальный запуск с ручной сборкой.
+# Запуск: docker compose up -d --build
+# Секреты берутся из файла .env в корне проекта (см. .env.example).
+# На продуктовом сервере используется deploy/compose.prod.yaml (образ из Registry).
+name: team154
+
+services:
+  web:
+    build: .
+    container_name: team154-web
+    env_file: .env
+    environment:
+      # Внутри сети Compose хост PostgreSQL - имя сервиса db.
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    ports:
+      - "8000:8000"
+    volumes:
+      # Фотографии хранятся в именованном volume и не теряются
+      # при пересоздании контейнера приложения.
+      - photo_media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: team154-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:
+  photo_media:

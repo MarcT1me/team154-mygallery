@@ -1,0 +1,49 @@
+{# Базовый шаблон MyGallery #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MyGallery{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'gallery' %}">MyGallery</a>
+      <div class="header-user">
+        {% if user.is_authenticated %}
+          <span class="user-name">{{ user.get_username }}</span>
+          <form method="post" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary">Выйти</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  {% if env_label %}
+    <div class="env-banner" role="note">{{ env_label }}</div>
+  {% endif %}
+
+  <main class="container content" id="content">
+    {% if messages %}
+      <div class="messages" role="status">
+        {% for message in messages %}
+          <div class="message message-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>MyGallery — учебный фотоальбом команды 154</span>
+      <span class="version">версия {{ app_version }}</span>
+    </div>
+  </footer>
+</body>
+</html>

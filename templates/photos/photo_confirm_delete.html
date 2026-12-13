@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Удалить «{{ photo.title }}» — MyGallery{% endblock %}
+
+{% block content %}
+<section class="confirm panel" aria-labelledby="confirm-heading">
+  <img src="{% url 'photo_image' photo.pk %}" alt="{{ photo.title }}" class="confirm-thumb">
+  <div>
+    <h1 id="confirm-heading">Удалить фотографию «{{ photo.title }}»?</h1>
+    <p class="warning">Файл и запись о нём будут удалены без возможности восстановления.</p>
+    <form method="post" action="{% url 'photo_delete' photo.pk %}" class="actions">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Удалить навсегда</button>
+      <a href="{% url 'photo_detail' photo.pk %}" class="btn btn-secondary">Отмена</a>
+    </form>
+  </div>
+</section>
+{% endblock %}
