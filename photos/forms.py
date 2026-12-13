@@ -66,6 +66,27 @@ class PhotoUploadForm(forms.Form):
         return image_file
 
 
+class PhotoEditForm(forms.Form):
+    """Изменение названия и описания уже загруженной фотографии (файл не меняется)."""
+
+    title = forms.CharField(label="Название фотографии", max_length=200)
+    description = forms.CharField(
+        label="Описание",
+        max_length=1000,
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 4, "placeholder": "Где и когда сделан снимок"}),
+    )
+
+    def clean_title(self):
+        title = (self.cleaned_data.get("title") or "").strip()
+        if not title:
+            raise ValidationError("Название не может быть пустым.")
+        return title
+
+    def clean_description(self):
+        return (self.cleaned_data.get("description") or "").strip()
+
+
 class GallerySearchForm(forms.Form):
     """Поиск по названию и описанию и порядок сортировки (GET-параметры)."""
 

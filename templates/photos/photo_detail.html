@@ -26,6 +26,7 @@
     </dl>
     <div class="actions">
       <a href="{% url 'photo_image' photo.pk %}" class="btn btn-secondary" target="_blank" rel="noopener">Открыть оригинал</a>
+      <a href="{% url 'photo_edit' photo.pk %}" class="btn">Изменить</a>
       <a href="{% url 'photo_delete' photo.pk %}" class="btn btn-danger">Удалить…</a>
     </div>
   </div>

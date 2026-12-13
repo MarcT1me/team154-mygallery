@@ -22,4 +22,4 @@ staticfiles/
 
 # ОС
 .DS_Store
-Thumbs.db
+Thumbs.dbdeploy/.env
